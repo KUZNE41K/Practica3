@@ -1,10 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using System;
 
 namespace Practica3
 {
@@ -27,20 +21,16 @@ namespace Practica3
             data = new double[rows, cols];
         }
 
-        // Конструктор копирования (для удобства)
-        public Matrix(Matrix other)
+        // Свойства для доступа к размерностям (только чтение)
+        public int Rows
         {
-            this.rows = other.rows;
-            this.cols = other.cols;
-            data = new double[rows, cols];
-            for (int i = 0; i < rows; i++)
-                for (int j = 0; j < cols; j++)
-                    data[i, j] = other[i, j];
+            get { return rows; }
         }
 
-        // Свойства для доступа к размерностям (только чтение)
-        public int Rows => rows;
-        public int Cols => cols;
+        public int Cols
+        {
+            get { return cols; }
+        }
 
         // Индексатор – позволяет обращаться к элементам как m[i, j]
         public double this[int i, int j]
